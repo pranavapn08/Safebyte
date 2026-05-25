@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description"
+    content="SafeByte AI - A hybrid AI-powered security scanner for URLs and files. Detect phishing, malware, and suspicious content instantly.">
+  <title>SafeByte AI | Hybrid Security Scanner</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <div class="noise-overlay"></div>
+  <div class="grid-bg"></div>
+
+  <div class="app">
+
+    <header class="header">
+      <div class="logo-wrap">
+        <div class="logo-icon">
+          <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M20 3L35 10V22C35 30 20 37 20 37C20 37 5 30 5 22V10L20 3Z" stroke="url(#shield-grad)"
+              stroke-width="2" fill="rgba(0,255,180,0.07)" />
+            <path d="M14 20L18 24L26 16" stroke="url(#check-grad)" stroke-width="2.5" stroke-linecap="round"
+              stroke-linejoin="round" />
+            <defs>
+              <linearGradient id="shield-grad" x1="5" y1="3" x2="35" y2="37">
+                <stop stop-color="#00f5a0" />
+                <stop offset="1" stop-color="#00d9f5" />
+              </linearGradient>
+              <linearGradient id="check-grad" x1="14" y1="16" x2="26" y2="24">
+                <stop stop-color="#00f5a0" />
+                <stop offset="1" stop-color="#00d9f5" />
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+        <div>
+          <h1>SafeByte <span class="gradient-text">AI</span></h1>
+          <p class="tagline">Hybrid AI Security Scanner</p>
+        </div>
+      </div>
+      <div class="status-badge">
+        <span class="pulse-dot"></span>
+        <span>AI Online</span>
+      </div>
+    </header>
+
+    <!-- TAB TOGGLE -->
+    <div class="mode-toggle">
+      <button id="urlBtn" class="mode-btn active">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+          <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" />
+          <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" />
+        </svg>
+        URL Scan
+      </button>
+      <button id="fileBtn" class="mode-btn">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+          <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" stroke="currentColor" stroke-width="2" />
+          <polyline points="14 2 14 8 20 8" stroke="currentColor" stroke-width="2" />
+        </svg>
+        File Scan
+      </button>
+    </div>
+
+    <!-- URL INPUT AREA -->
+    <div id="urlBox" class="input-section">
+      <div class="url-input-wrap">
+        <svg class="url-icon" width="20" height="20" viewBox="0 0 24 24" fill="none">
+          <circle cx="11" cy="11" r="8" stroke="#00f5a0" stroke-width="2" />
+          <path d="m21 21-4.35-4.35" stroke="#00f5a0" stroke-width="2" stroke-linecap="round" />
+        </svg>
+        <input type="text" id="query" placeholder="https://" autocomplete="off" spellcheck="false">
+        <button class="clear-btn" id="clearBtn" title="Clear">✕</button>
+      </div>
+    </div>
+
+    <!-- FILE UPLOAD AREA -->
+    <div id="fileBox" class="input-section" style="display:none;">
+      <div class="drop-zone" id="dropZone">
+        <div class="drop-icon">
+          <svg width="40" height="40" viewBox="0 0 24 24" fill="none">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" stroke="url(#ug)" stroke-width="2"
+              stroke-linecap="round" />
+            <polyline points="17 8 12 3 7 8" stroke="url(#ug2)" stroke-width="2" stroke-linecap="round" />
+            <line x1="12" y1="3" x2="12" y2="15" stroke="url(#ug3)" stroke-width="2" stroke-linecap="round" />
+            <defs>
+              <linearGradient id="ug" x1="3" y1="15" x2="21" y2="15">
+                <stop stop-color="#00f5a0" />
+                <stop offset="1" stop-color="#00d9f5" />
+              </linearGradient>
+              <linearGradient id="ug2" x1="7" y1="3" x2="17" y2="8">
+                <stop stop-color="#00f5a0" />
+                <stop offset="1" stop-color="#00d9f5" />
+              </linearGradient>
+              <linearGradient id="ug3" x1="12" y1="3" x2="12" y2="15">
+                <stop stop-color="#00f5a0" />
+                <stop offset="1" stop-color="#00d9f5" />
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+        <p class="drop-title">Drag & Drop your file here</p>
+        <p class="drop-subtitle">Supports .exe, .dll, .pdf, .bat and more</p>
+        <button type="button" id="chooseBtn" class="choose-btn">Browse File</button>
+        <input type="file" id="fileInput" hidden>
+        <div id="fileName" class="file-name-disp"></div>
+      </div>
+    </div>
+
+    <!-- SCAN BUTTON -->
+    <button class="scan-btn" id="scanBtn">
+      <span id="scanBtnText">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+          <circle cx="11" cy="11" r="8" stroke="currentColor" stroke-width="2.5" />
+          <path d="m21 21-4.35-4.35" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" />
+        </svg>
+        Scan Now
+      </span>
+      <span id="scanBtnLoader" style="display:none;">
+        <svg class="spinner" width="18" height="18" viewBox="0 0 24 24" fill="none">
+          <circle cx="12" cy="12" r="10" stroke="rgba(0,0,0,0.2)" stroke-width="3" />
+          <path d="M12 2a10 10 0 0 1 10 10" stroke="currentColor" stroke-width="3" stroke-linecap="round" />
+        </svg>
+        Analyzing...
+      </span>
+    </button>
+
+    <!-- RESULT AREA -->
+    <div id="resultArea"></div>
+
+  </div>
+
+  <script src="script.js"></script>
+</body>
+
+</html>
