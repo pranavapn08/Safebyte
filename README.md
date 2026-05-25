@@ -1,4 +1,4 @@
-# 🛡️ SafeByte AI — Malware & Phishing Detection Tool
+# 🛡️ SafeByte AI — File Signature Based Malware Detector
 
 SafeByte is an AI-powered cybersecurity tool that detects **malware in files** and **phishing in URLs** using machine learning and Google's Gemini AI. It features a clean web interface where users can upload suspicious files or paste URLs to get instant threat analysis.
 
